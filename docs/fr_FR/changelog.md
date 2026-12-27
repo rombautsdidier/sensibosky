@@ -2,6 +2,10 @@
 
 > Pour rappel s’il n’y a pas d’information sur la mise à jour, c’est que celle-ci concerne uniquement de la mise à jour de documentation, de traduction ou de texte.
 
+## 27/12/2026
+
+Correction : avec plusieurs Sensibo, les informations (température, consigne, état...) pouvaient être inversées entre les équipements quand l'API changeait l'ordre des pods. Les équipements sont maintenant associés par leur podid.
+
 ## 08/12/2025
 
 Ajout du "Accept-Encoding: gzip" pour augmenter la limite du nombre d'appels à l'API. Merci à ObiWab!
