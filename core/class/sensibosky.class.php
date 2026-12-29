@@ -117,8 +117,19 @@ class sensibosky extends eqLogic {
     }
 
     public static function setPod($id,$podid,$isAlive,$rssi,$temperature,$humidity,$location,$state,$fanLevel,$acMode,$acSwing,$targetTemp,$tempUnit,$capabilities,$co2,$tvoc) {
-      $sensibosky = self::byLogicalId('pod' . $id, 'sensibosky');
+      // L'ordre des pods renvoyés par l'API n'est pas garanti : on retrouve l'équipement par son podid, pas par son rang
+      $sensibosky = null;
+      foreach (self::byType('sensibosky') as $eqLogic) {
+        if ($eqLogic->getConfiguration('podid') === $podid) {
+          $sensibosky = $eqLogic;
+          break;
+        }
+      }
       if (!is_object($sensibosky)) {
+        // Nouveau pod : on prend le premier numéro libre pour ne pas réutiliser celui d'un équipement existant
+        while (is_object(self::byLogicalId('pod' . $id, 'sensibosky'))) {
+          $id++;
+        }
         $sensibosky = new sensibosky();
         $sensibosky->setEqType_name('sensibosky');
         $sensibosky->setLogicalId('pod' . $id);

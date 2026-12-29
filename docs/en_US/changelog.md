@@ -2,6 +2,10 @@
 
 > Reminder: if there is not information about the update, it concerns then only an update from the documentation, traslation or text modifications.
 
+## 27/12/2026
+
+Fix: with several Sensibo devices, the information (temperature, target, state...) could be swapped between them when the API changed the order of the pods. Devices are now matched by their podid.
+
 ## 08/12/2025
 
 Add of "Accept-Encoding: gzip" to increase the API calls limit. Thank to ObiWab!
